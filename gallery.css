@@ -1,0 +1,70 @@
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+    margin: 0;
+    background: linear-gradient(135deg, #ffd6e0, #f9e3e3);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 20px; /* lebih kecil biar enak di hp */
+}
+
+h1 {
+    color: #b23a48;
+    margin-bottom: 25px;
+    font-size: 22px; /* lebih pas di hp */
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.gallery img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transition: 0.3s ease;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+
+/* 📱 TABLET */
+@media (max-width: 768px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 📱 HP */
+@media (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .gallery img {
+        border-radius: 12px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+}
+
+.gallery img:active {
+    transform: scale(0.95);
+}

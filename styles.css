@@ -1,0 +1,85 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffd6e0, #f9e3e3);
+    font-family: Arial, sans-serif;
+}
+
+/* Card utama */
+.container {
+    background: white;
+    padding: 50px 60px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+    animation: fadeIn 1s ease;
+}
+
+/* Judul */
+h1 {
+    font-size: 2.2em;
+    color: #b23a48;
+    margin-bottom: 30px;
+}
+
+/* Tombol */
+.buttons {
+    margin-bottom: 25px;
+}
+
+.yes-button, .no-button {
+    font-size: 1.2em;
+    padding: 12px 28px;
+    margin: 10px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* YES aesthetic */
+.yes-button {
+    background: linear-gradient(45deg, #ff4d6d, #ff758f);
+    color: white;
+}
+
+.yes-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(255,105,135,0.6);
+}
+
+/* NO button */
+.no-button {
+    background-color: #e0e0e0;
+    color: #444;
+}
+
+.no-button:hover {
+    transform: scale(0.9);
+}
+
+/* GIF */
+.gif_container img {
+    width: 180px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+/* animasi masuk */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.no-button {
+    transition: transform 0.3s ease;
+}

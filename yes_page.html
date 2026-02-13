@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Karena udah pencet ko yess, jadii ada pesan dikit lah, maff yaa blum bisa ka kasih apa-apa</title>
+    <link rel="stylesheet" href="yes_style.css">
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+    <div class="top_section">
+        <h2>Karena udah pencet ko yess, jadii ada pesan dikit lah, maff yaa blum bisa ka kasih apa-apa</h2>
+        <button id="openBtn" class="open_btn">
+            Open The Notes ↓
+        </button>
+    </div>
+
+    <div id="expandContent" class="expand_content">
+        <div class="content">
+
+            <div class="text_side">
+                <h1 id="typeText" class="header_text"></h1>
+            </div>
+
+        <div class="image_side">
+            <a href="gallery.html" target="_blank">
+                <img src="Putputtgiaa.jpeg" alt="Our Photo">
+            </a>
+        </div>
+
+
+        </div>
+    </div>
+
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="d4vd - Here With Me (Official Audio) - d4vd.mp3" type="audio/mpeg">
+</audio>
+
+
+
+
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const btn = document.getElementById("openBtn");
+    const content = document.getElementById("expandContent");
+    const textElement = document.getElementById("typeText");
+    const music = document.getElementById("bgMusic");
+
+    let isOpen = false;
+    let fadeInterval = null;
+    let textDone = false;
+
+    const text = "Happy Valentine Giiaa. Nahh akhirnya valentine kedua ta jirr, wlaau kali ini nda pacaran sih hehehe. Sebenarnya mka belikan ko coklat tapi karena nda menang ka turnamen nya jadi yaa gitu mi.... maaf ka pokoknya karena ku buat kecewa ko. intinyaa mau ka rayakan ini gegara masih chatan sampe sekarang. valentine kali sebenarnya mka ajak ko keluar tapi masih putus belaa, udah lebaran pi baru jalan ki tohh(klo tau ma ma bonceng), mau ka ajak ko nonton, makan, main dll yang janji dulu ku yang enda ku tepati. pokoknya harus ka kasih senang ko ini sihh. lovyuu btw bisa di pencet itu foto ta";
+
+    btn.addEventListener("click", function() {
+
+        if (!isOpen) {
+
+            // OPEN
+            content.classList.add("show");
+            btn.innerHTML = "Close The Notes ↑";
+
+            fadeInMusic();
+
+            if (!textDone) {
+                typeWriter(text, textElement, 40);
+                textDone = true;
+            }
+
+            isOpen = true;
+
+        } else {
+
+            // CLOSE
+            content.classList.remove("show");
+            btn.innerHTML = "Open The Notes ↓";
+
+            fadeOutMusic();
+
+            isOpen = false;
+        }
+
+    });
+
+
+    function fadeInMusic() {
+
+        clearInterval(fadeInterval);
+
+        music.volume = 0;
+        music.play();
+
+        fadeInterval = setInterval(() => {
+
+            if (music.volume < 0.98) {
+                music.volume += 0.02;
+            } else {
+                music.volume = 1;
+                clearInterval(fadeInterval);
+            }
+
+        }, 100);
+    }
+
+
+    function fadeOutMusic() {
+
+        clearInterval(fadeInterval);
+
+        fadeInterval = setInterval(() => {
+
+            if (music.volume > 0.02) {
+                music.volume -= 0.02;
+            } else {
+                music.volume = 0;
+                music.pause();
+                clearInterval(fadeInterval);
+            }
+
+        }, 100);
+    }
+
+
+    function typeWriter(text, element, speed) {
+
+        let i = 0;
+
+        function typing() {
+            if (i < text.length) {
+                element.innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typing, speed);
+            }
+        }
+
+        typing();
+    }
+
+});
+</script>
+
+
+
+
+</body>
+</html>
